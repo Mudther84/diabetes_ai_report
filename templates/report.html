@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8"><title>Report</title></head>
+  <body>
+    <h2>تقرير المريض</h2>
+    <p>الاسم: {{ patient.name }}</p>
+    <p>العمر: {{ patient.age }}</p>
+    <p>BMI: {{ patient.bmi }}</p>
+    <p>Fasting Glucose: {{ patient.fasting_glucose }}</p>
+    <p>HbA1c: {{ patient.hba1c }}</p>
+    <p>التصنيف: {{ patient.risk_label }} (score: {{ patient.risk_score }})</p>
+
+    <h3>المخططات</h3>
+    {% for k, p in images.items() %}
+      <div>
+        <h4>{{ k }}</h4>
+        <img src="/{{ p }}" style="max-width:600px;">
+      </div>
+    {% endfor %}
+
+    <p><a href="/{{ pdf_path }}">تحميل ملف PDF</a></p>
+    <p><a href="/">رجوع</a></p>
+  </body>
+</html>
